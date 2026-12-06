@@ -1,5 +1,9 @@
 # goyda
 
+[![CI](https://github.com/supanygga/goyda/actions/workflows/ci.yml/badge.svg)](https://github.com/supanygga/goyda/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/supanygga/goyda.svg)](https://pkg.go.dev/github.com/supanygga/goyda)
+[![Release](https://img.shields.io/github/v/release/supanygga/goyda)](https://github.com/supanygga/goyda/releases/latest)
+
 `goyda` is a small statically typed language and its interpreter, written in Go with no dependencies outside the standard library. It was made for short user-defined functions that Go templates call on the fly; use it however you like: call its functions from Go, run whole programs from a file, or try things in the REPL.
 
 ```go
