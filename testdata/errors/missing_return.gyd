@@ -1,0 +1,8 @@
+func f() int {
+}
+
+func main() {
+    f();
+}
+
+// Error: line 5: runtime error: missing return at end of f
