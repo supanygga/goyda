@@ -65,24 +65,24 @@ func TestRun(t *testing.T) {
 func TestREPL(t *testing.T) {
 	session := []string{
 		`x := 2`,
-		`x * 21`,                // an expression: its value is echoed
-		`func sq(n int) int {`,  // three lines: brackets aren't balanced until the last
+		`x * 21`,               // an expression: its value is echoed
+		`func sq(n int) int {`, // three lines: brackets aren't balanced until the last
 		`    return n * n;`,
 		`}`,
 		`for i := 1; i <= 3; i = i + 1 { print(sq(i), " "); }`, // output without a newline: the prompt moves down
-		`"123"`,                 // a string is quoted
-		`[]string{"a", "b c"}`,  // in a slice too
-		`y + 1`,                 // an error: the input is dropped
-		`fail("boom")`,          // a runtime error: dropped too
-		`return`,                // not allowed at the top
+		`"123"`,                             // a string is quoted
+		`[]string{"a", "b c"}`,              // in a slice too
+		`y + 1`,                             // an error: the input is dropped
+		`fail("boom")`,                      // a runtime error: dropped too
+		`return`,                            // not allowed at the top
 		`func sq(n int) int { return -n; }`, // redefined: shadows the old sq; the loop above still used the old one
 		`sq(3)`,
-		`x := "two"`,            // := again shadows, no "no new variables"
+		`x := "two"`, // := again shadows, no "no new variables"
 		`x`,
-		`println(x)`,            // a call with no value: runs as a statement
+		`println(x)`, // a call with no value: runs as a statement
 		`func fact(n int) int { if n == 0 { return 1; } return n * fact(n - 1); }`, // recursion works
 		`fact(5)`,
-		`println`,               // a builtin can't be a value
+		`println`, // a builtin can't be a value
 	}
 	want := banner + "\n" +
 		">>> " + // x := 2

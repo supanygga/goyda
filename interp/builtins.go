@@ -58,7 +58,7 @@ func (in *Interp) defineInput(define definer) {
 	})
 	define("eof", func([]any, int) any { return in.input.EOF() })
 	define("getchar", func([]any, int) any {
-		if r, ok := in.input.ReadRune(); ok {
+		if r, ok := in.input.ReadChar(); ok {
 			return int32(r)
 		}
 		return eofRune

@@ -192,7 +192,7 @@ type tape struct {
 	fresh []read // read from the real input in this replay; recorded if it succeeds
 }
 
-// read is one result: of ReadLine (line, ok), ReadRune (r, ok) or EOF (ok).
+// read is one result: of ReadLine (line, ok), ReadChar (r, ok) or EOF (ok).
 type read struct {
 	line string
 	r    rune
@@ -218,8 +218,8 @@ func (t *tape) ReadLine() (string, bool) {
 	return x.line, x.ok
 }
 
-func (t *tape) ReadRune() (rune, bool) {
-	x := t.next(func() read { c, ok := t.real.ReadRune(); return read{r: c, ok: ok} })
+func (t *tape) ReadChar() (rune, bool) {
+	x := t.next(func() read { c, ok := t.real.ReadChar(); return read{r: c, ok: ok} })
 	return x.r, x.ok
 }
 
