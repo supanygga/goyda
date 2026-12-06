@@ -10,7 +10,7 @@ import (
 // so the REPL can record each result and give it back on a replay (see cmd/goyda).
 type Input interface {
 	ReadLine() (line string, ok bool) // a line without its "\n" or "\r\n"; ok is false at the end of input
-	ReadRune() (r rune, ok bool)      // "\r\n" reads as '\n', like C's text mode; ok is false at the end
+	ReadChar() (r rune, ok bool)      // "\r\n" reads as '\n', like C's text mode; ok is false at the end
 	EOF() bool                        // nothing more to read; may wait for input, as it looks ahead
 }
 
@@ -34,7 +34,7 @@ func (in *reader) ReadLine() (string, bool) {
 	return strings.TrimSuffix(strings.TrimSuffix(s, "\n"), "\r"), true
 }
 
-func (in *reader) ReadRune() (rune, bool) {
+func (in *reader) ReadChar() (rune, bool) {
 	c, _, err := in.r.ReadRune()
 	if err != nil {
 		return 0, false
