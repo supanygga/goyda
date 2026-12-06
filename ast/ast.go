@@ -47,7 +47,7 @@ type FuncType struct { // func(int, string) bool — parameter types only, no na
 
 func (*TypeName) typeExpr()  {}
 func (*SliceType) typeExpr() {}
-func (*FuncType) typeExpr() {}
+func (*FuncType) typeExpr()  {}
 
 // --- declarations ---
 
@@ -155,21 +155,21 @@ type BadExpr struct {
 	Pos
 }
 
-func (*BadExpr) expr()     {}
-func (*IntLit) expr()      {}
-func (*StringLit) expr()   {}
-func (*BoolLit) expr()     {}
-func (*CharLit) expr()     {}
+func (*BadExpr) expr()       {}
+func (*IntLit) expr()        {}
+func (*StringLit) expr()     {}
+func (*BoolLit) expr()       {}
+func (*CharLit) expr()       {}
 func (*IndexExpr) expr()     {}
 func (*SliceExpr) expr()     {}
 func (*SliceLit) expr()      {}
 func (*ConstructExpr) expr() {}
-func (*Ident) expr()       {}
-func (*BinaryExpr) expr()  {}
-func (*UnaryExpr) expr()   {}
-func (*LogicalExpr) expr() {}
-func (*CallExpr) expr()    {}
-func (*FuncLit) expr()     {}
+func (*Ident) expr()         {}
+func (*BinaryExpr) expr()    {}
+func (*UnaryExpr) expr()     {}
+func (*LogicalExpr) expr()   {}
+func (*CallExpr) expr()      {}
+func (*FuncLit) expr()       {}
 
 // --- statements ---
 
